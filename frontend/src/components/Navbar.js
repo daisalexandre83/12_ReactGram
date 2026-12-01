@@ -45,7 +45,7 @@ const Navbar = () => {
 
   return <nav id="nav">
     <Link to="/">ReactGram</Link>
-    <form id="search-form" onSunbmit={handleSearch}>
+    <form id="search-form" onSubmit={handleSearch}>
       <BsSearch />
       <input
         type="text"

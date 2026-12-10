@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { useMemo, useNemo } from "react";
+import { useMemo } from "react";
 
 export function useQuery() {
     const { search } = useLocation()

@@ -95,7 +95,7 @@ const like = async (id, token) => {
   try {
     const res = await fetch(api + "/photos/like/" + id, config)
       .then((res) => res.json())
-      .catch((err) => (err));
+      .catch((err) => networkError(err));
 
     return res;
   } catch (error) {
@@ -111,11 +111,12 @@ const comment = async (data, id, token) => {
   try {
     const res = await fetch(api + "/photos/comment/" + id, config)
       .then((res) => res.json())
-      .catch((err) => (err));
+      .catch((err) => networkError(err));
 
     return res;
   } catch (error) {
     console.log(error);
+    return networkError(error);
   }
 };
 
@@ -124,16 +125,35 @@ const getPhotos = async (token) => {
   const config = requestConfig("GET", null, token);
 
   try {
-
     const res = await fetch(api + "/photos", config)
       .then((res) => res.json())
-      .catch((err) => err);
+      .catch((err) => networkError(err));
 
     return res;
   } catch (error) {
     console.log(error);
+    return networkError(error);
   }
-}
+};
+
+// Search photo by title
+const searchPhotos = async (query, token) => {
+  const config = requestConfig("GET", null, token);
+
+  try {
+    const res = await fetch(
+      api + "/photos/search?q=" + encodeURIComponent(query || ""),
+      config
+    )
+      .then((res) => res.json())
+      .catch((err) => networkError(err));
+
+    return res;
+  } catch (error) {
+    console.log(error);
+    return networkError(error);
+  }
+};
 
 const photoService = {
   publishPhoto,
@@ -144,6 +164,7 @@ const photoService = {
   like,
   comment,
   getPhotos,
+  searchPhotos,
 };
 
 export default photoService;
